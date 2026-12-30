@@ -1,0 +1,28 @@
+# Java / Maven
+backend/target/
+*.class
+*.jar
+*.war
+*.log
+
+# Eclipse / VS Code / IntelliJ
+.classpath
+.project
+.settings/
+.vscode/
+.idea/
+*.iml
+
+# Node / Playwright
+tests/node_modules/
+tests/test-results/
+tests/playwright-report/
+tests/blob-report/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Optional local overrides
+backend/src/main/resources/application-local.properties
