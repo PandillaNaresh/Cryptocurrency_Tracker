@@ -552,25 +552,26 @@ input:focus {
 .market-table {
     width: 100%;
     border-collapse: collapse;
-    min-width: 780px;
+    min-width: 720px;
 }
 
 .market-table th {
-    font-size: 0.8rem;
+    font-size: 0.78rem;
     text-transform: uppercase;
     letter-spacing: 0.04em;
     color: var(--text-muted);
     font-weight: 600;
-    padding: 14px 16px;
+    padding: 13px 12px;
     border-bottom: 1px solid var(--border);
     text-align: left;
     background: rgba(11, 16, 32, 0.45);
+    white-space: nowrap;
 }
 
 .market-table td {
-    padding: 14px 16px;
+    padding: 12px 12px;
     border-bottom: 1px solid rgba(148, 163, 184, 0.08);
-    font-size: 0.93rem;
+    font-size: 0.91rem;
     vertical-align: middle;
 }
 
@@ -845,11 +846,13 @@ input:focus {
     position: relative;
     z-index: 1;
     width: 100%;
-    max-width: 560px;
+    max-width: 540px;
+    max-height: 92vh;
+    overflow-y: auto;
     background: var(--bg-card);
     border: 1px solid var(--border);
     border-radius: 18px;
-    padding: 26px;
+    padding: 22px 24px;
     box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
 }
 
