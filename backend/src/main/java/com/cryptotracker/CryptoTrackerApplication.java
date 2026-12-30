@@ -18,8 +18,9 @@ public class CryptoTrackerApplication {
     public static void main(String[] args) {
         SpringApplication.run(CryptoTrackerApplication.class, args);
         System.out.println("===================================================");
-        System.out.println(" Cryptocurrency Tracker Backend is running!");
-        System.out.println(" API Base URL: http://localhost:8080/api");
+        System.out.println(" Cryptocurrency Tracker is READY!");
+        System.out.println(" Open in Browser : http://localhost:8080");
+        System.out.println(" API Health Check: http://localhost:8080/api/crypto/health");
         System.out.println("===================================================");
     }
 }

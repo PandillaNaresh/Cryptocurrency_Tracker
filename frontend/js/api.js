@@ -3,18 +3,16 @@
  * Keeping every fetch() call in ONE file makes the code easy to read and change.
  *
  * Smart URL detection:
- *   - Running locally (localhost / 127.0.0.1 / file://) -> http://localhost:8080/api
- *   - Deployed together on cloud (Render / Railway)    -> /api (same domain)
- *   - Deployed separately (e.g. GitHub Pages)          -> set window.CRYPTO_API_URL
+ *   - Opened via Spring Boot (http://localhost:8080) or Cloud (Render) -> /api
+ *   - Opened via VS Code Live Server (port 5500) or double-clicked file -> http://localhost:8080/api
+ *   - Hosted separately (e.g. GitHub Pages) -> set window.CRYPTO_API_URL
  */
 
-const isLocalRun =
-    window.location.hostname === "localhost" ||
-    window.location.hostname === "127.0.0.1" ||
-    window.location.hostname === "";
+const useLocalBackend =
+    window.location.protocol === "file:" || window.location.port === "5500";
 
 const API_BASE_URL =
-    window.CRYPTO_API_URL || (isLocalRun ? "http://localhost:8080/api" : "/api");
+    window.CRYPTO_API_URL || (useLocalBackend ? "http://localhost:8080/api" : "/api");
 
 /**
  * Small helper to call fetch(), parse JSON, and throw clear error messages.

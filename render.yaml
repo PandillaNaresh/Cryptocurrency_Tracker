@@ -15,7 +15,7 @@ services:
     envVars:
       # Uses built-in H2 database out of the box so deploy works immediately for FREE.
       # To switch to a cloud MySQL database (e.g. Aiven / Railway / TiDB Cloud):
-      #   Change SPRING_PROFILES_ACTIVE to "default" and set DB_URL, DB_USERNAME, DB_PASSWORD.
+      #   Change SPRING_PROFILES_ACTIVE to "mysql" and set DB_URL, DB_USERNAME, DB_PASSWORD.
       - key: SPRING_PROFILES_ACTIVE
         value: h2
       - key: H2_CONSOLE_ENABLED

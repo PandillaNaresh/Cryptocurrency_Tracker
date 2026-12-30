@@ -6,7 +6,7 @@ module.exports = defineConfig({
     timeout: 30000,
     reporter: "list",
     use: {
-        baseURL: "http://127.0.0.1:5500/frontend/index.html",
+        baseURL: "http://localhost:8080",
         headless: true,
         screenshot: "only-on-failure",
     },

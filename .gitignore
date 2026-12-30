@@ -24,5 +24,9 @@ tests/blob-report/
 Thumbs.db
 desktop.ini
 
+# Local H2 embedded database files
+backend/data/
+data/
+
 # Optional local overrides
 backend/src/main/resources/application-local.properties

@@ -1,123 +1,54 @@
 # Cryptocurrency Tracker (Full-Stack Project)
 
-A clean, **fresher-friendly** full-stack Cryptocurrency Tracker built with **Java, Spring Boot, MySQL, HTML, CSS, JavaScript, and Playwright**.
+> **Live Demo:** https://cryptocurrency-tracker-6evh.onrender.com  
+> *(Free tier sleeps when idle — first load may take ~30 seconds to wake up.)*
 
-Frontend and Backend are **completely separated** with simple layered code and **zero unnecessary complexity** so anyone can read, run, and explain it confidently in a college viva or job interview.
+A clean, **fresher-friendly** full-stack Cryptocurrency Tracker built with **Java, Spring Boot, H2/MySQL, HTML, CSS, JavaScript, and Playwright**.
 
----
-
-## 1. Tech Stack
-
-| Layer | Technology | Purpose |
-| :--- | :--- | :--- |
-| **Frontend** | HTML5, CSS3, JavaScript (ES6) | Clean dark dashboard, search, watchlist UI, price alerts UI, SVG 7-day charts |
-| **Backend** | Java (8+), Spring Boot 2.7.18 | REST APIs using layered **Controller → Service → Repository** architecture |
-| **External API** | CoinGecko Public REST API | Live crypto prices, market cap, 24h volume, and 7-day sparkline data |
-| **Database** | MySQL (+ Spring Data JPA) | Stores **Watchlist** and **Price Alerts** (`schema.sql` included) |
-| **Testing** | Playwright | Simple Smoke, API, Negative, and UI End-to-End tests |
+- **One-step startup:** Just run the backend — it automatically starts the built-in persistent database **and** serves the separate `frontend/` at `http://localhost:8080`. **No manual MySQL setup or Live Server required!**
+- **Clean separation:** `frontend/`, `backend/`, `database/`, and `tests/` stay completely separated so any beginner can read, learn, and explain every layer clearly.
 
 ---
 
-## 2. Project Structure
+## 1. Quick Start (Run in 1 Step!)
 
-```text
-Raktrix/
-├── backend/                          # Java + Spring Boot Backend (Maven)
-│   ├── pom.xml                       # Dependencies (Web, Data JPA, MySQL, H2 optional)
-│   └── src/main/
-│       ├── java/com/cryptotracker/
-│       │   ├── CryptoTrackerApplication.java   # Main entry point
-│       │   ├── config/
-│       │   │   └── AppConfig.java              # RestTemplate bean + CORS config
-│       │   ├── controller/
-│       │   │   ├── CryptoController.java       # Live price & search REST endpoints
-│       │   │   ├── WatchlistController.java    # CRUD endpoints for Watchlist
-│       │   │   └── AlertController.java        # CRUD endpoints for Price Alerts
-│       │   ├── service/
-│       │   │   ├── CryptoService.java          # Calls CoinGecko API + cache + fallback
-│       │   │   ├── WatchlistService.java       # Watchlist business logic
-│       │   │   └── AlertService.java           # Price alert validation & logic
-│       │   ├── repository/
-│       │   │   ├── WatchlistRepository.java    # JPA CRUD for `watchlist` table
-│       │   │   └── PriceAlertRepository.java   # JPA CRUD for `price_alerts` table
-│       │   ├── model/
-│       │   │   ├── CryptoCoin.java             # DTO mapped from CoinGecko JSON
-│       │   │   ├── MarketResponse.java         # Wrapper with source (LIVE/DEMO)
-│       │   │   ├── WatchlistItem.java          # JPA Entity -> MySQL `watchlist`
-│       │   │   └── PriceAlert.java             # JPA Entity -> MySQL `price_alerts`
-│       │   └── exception/
-│       │       ├── CoinNotFoundException.java      # Custom 404 exception
-│       │       └── GlobalExceptionHandler.java     # Clean JSON error responses
-│       └── resources/
-│           ├── application.properties          # MySQL database config (default)
-│           └── application-h2.properties       # Optional H2 in-memory DB profile
-│
-├── frontend/                         # Separate Pure HTML / CSS / JS Frontend
-│   ├── index.html                    # Main responsive page
-│   ├── css/style.css                 # Clean dark-theme styles
-│   └── js/
-│       ├── api.js                    # All fetch() calls to backend in ONE place
-│       ├── ui.js                     # Formatting, sparklines & HTML rendering
-│       └── app.js                    # Event listeners & app state
-│
-├── database/
-│   └── schema.sql                    # MySQL CREATE DATABASE & TABLES script
-│
-└── tests/                            # Separate Playwright Test Suite
-    ├── package.json
-    ├── playwright.config.js
-    └── crypto-tracker.spec.js
-```
+### Option A: One-Click Launcher
+- **Windows:** Double-click [`run.bat`](./run.bat) (starts the app and opens `http://localhost:8080` automatically!)
+- **Mac / Linux:** Run `./run.sh`
 
----
-
-## 3. Architecture Flow
-
-```mermaid
-flowchart LR
-    A["Frontend (HTML/CSS/JS)"] -->|"fetch() REST API"| B["Controller Layer"]
-    B --> C["Service Layer"]
-    C -->|"RestTemplate"| D["CoinGecko Public API"]
-    C --> E["Repository Layer (JPA)"]
-    E --> F["MySQL Database"]
-```
-
-Matches your college report flowchart:
-**Start → Choose Cryptocurrency → Currency Exists?**
-- **Yes** → Returns Price, Market Cap, Volume, 24h High/Low, and 7-day trend chart.
-- **No** → Throws `CoinNotFoundException` (HTTP `404`) → Frontend shows **"Currency Not Present"**.
-
----
-
-## 4. How to Run (Step-by-Step)
-
-### Step 1: Set Up MySQL Database
-1. Start MySQL Server and open **MySQL Workbench** (or MySQL CLI).
-2. Run the script [`database/schema.sql`](./database/schema.sql).
-3. Update `spring.datasource.username` and `spring.datasource.password` inside [`backend/src/main/resources/application.properties`](./backend/src/main/resources/application.properties) to match your MySQL password.
-
-> **Tip:** Want to test quickly *without* starting MySQL? Run Spring Boot with the built-in `h2` profile:
-> ```bash
-> mvn spring-boot:run -Dspring-boot.run.profiles=h2
-> ```
-
-### Step 2: Run the Spring Boot Backend
-Open `backend/` in **Eclipse** (Import → Existing Maven Project) or **VS Code**, OR run from terminal:
+### Option B: From Terminal
 ```bash
 cd backend
 mvn spring-boot:run
 ```
-Backend starts on: `http://localhost:8080/api`
+Then open **`http://localhost:8080`** in your browser!
 
-Quick check in browser: `http://localhost:8080/api/crypto/health` → `{"status":"UP"}`
+### Option C: From Eclipse
+1. **File → Import → Existing Maven Projects** → select the `backend/` folder.
+2. Right-click `CryptoTrackerApplication.java` → **Run As → Spring Boot App**.
+3. Open **`http://localhost:8080`** in your browser!
 
-### Step 3: Open the Frontend
-No build tool needed!
-- Option A (Recommended): Open `frontend/index.html` with **VS Code Live Server** (runs on `http://127.0.0.1:5500/frontend/index.html`).
-- Option B: Simply double-click `frontend/index.html` to open it in Chrome/Edge.
+> **That's it!** Watchlist and Price Alerts are automatically saved in a built-in H2 database (`backend/data/`), so everything persists even after restarts — zero setup required.
 
-### Step 4: Run Playwright Tests (Optional)
-With Backend running (`8080`) and Frontend served on `5500`:
+---
+
+## 2. Optional Configurations
+
+### Switch to MySQL Database (Optional)
+1. Start MySQL and run [`database/schema.sql`](./database/schema.sql) in MySQL Workbench.
+2. Update your username/password in [`backend/src/main/resources/application-mysql.properties`](./backend/src/main/resources/application-mysql.properties) (or pass `DB_URL`, `DB_USERNAME`, `DB_PASSWORD`).
+3. Start the backend with the `mysql` profile:
+   ```bash
+   cd backend
+   mvn spring-boot:run -Dspring-boot.run.profiles=mysql
+   ```
+   *(In Eclipse: Run Configurations → Arguments → VM arguments → `-Dspring.profiles.active=mysql`)*
+
+### Run Frontend Separately (Optional)
+If you want to run `frontend/` separately with VS Code Live Server (port `5500`), it still works automatically thanks to CORS in `AppConfig.java` and smart API detection in `frontend/js/api.js`.
+
+### Run Playwright Tests (Optional)
+With the app running on `http://localhost:8080`:
 ```bash
 cd tests
 npm install
@@ -127,37 +58,84 @@ npm test
 
 ---
 
-## 5. Deploy Online (Non-Local / Public Live URL)
+## 3. Tech Stack
 
-This project is ready to deploy online for **FREE** with a single live HTTPS link using the included [`Dockerfile`](./Dockerfile) and [`render.yaml`](./render.yaml) — while keeping `frontend/` and `backend/` completely separated in GitHub!
+| Layer | Technology | Purpose |
+| :--- | :--- | :--- |
+| **Frontend** | HTML5, CSS3, JavaScript (ES6) | Clean dark dashboard, search, watchlist UI, price alerts UI, SVG 7-day charts |
+| **Backend** | Java (8+), Spring Boot 2.7.18 | REST APIs using layered **Controller → Service → Repository** architecture |
+| **External API** | CoinGecko Public REST API | Live crypto prices, market cap, 24h volume, and 7-day sparkline data |
+| **Database** | H2 (zero-setup default) / MySQL | Stores **Watchlist** and **Price Alerts** via Spring Data JPA |
+| **Testing** | Playwright | Simple Smoke, API, Negative, and UI End-to-End tests |
+| **Cloud Hosting** | Docker + Render Blueprint | One-click live public HTTPS deployment |
 
-### Deploy Full App on Render (Recommended — 2 Minutes)
-1. Go to https://render.com and sign in with **GitHub**.
-2. Click **New +** → **Blueprint**.
-3. Select your repository: `PandillaNaresh/Cryptocurrency_Tracker`.
-4. Render automatically reads `render.yaml`, builds the `Dockerfile` (bundling `frontend/` + `backend/`), and starts the app with the built-in H2 database.
-5. In ~2–3 minutes you get a public live URL like:
-   `https://cryptocurrency-tracker-xxxx.onrender.com`
-   *(You can share that exact link on your resume!)*
+---
 
-### Optional: Connect a Cloud MySQL Database
-In your Render service → **Environment**:
-1. Create a free MySQL database on **Aiven**, **TiDB Cloud**, or **Railway**.
-2. Change `SPRING_PROFILES_ACTIVE` from `h2` to `default`.
-3. Add environment variables:
-   - `DB_URL` = `jdbc:mysql://<host>:<port>/<db>?useSSL=true&serverTimezone=UTC`
-   - `DB_USERNAME` = `<your-db-user>`
-   - `DB_PASSWORD` = `<your-db-password>`
+## 4. Project Structure
 
-### Optional: Host Frontend Separately on GitHub Pages / Netlify
-If you host `frontend/` on a separate domain, add this line before `<script src="./js/api.js">` in `frontend/index.html`:
-```html
-<script>window.CRYPTO_API_URL = "https://your-render-app.onrender.com/api";</script>
+```text
+Cryptocurrency_Tracker/
+├── run.bat / run.sh                  # One-click startup launchers
+├── Dockerfile                        # Multi-stage cloud container build
+├── render.yaml                       # One-click Render Blueprint config
+├── backend/                          # Java + Spring Boot Backend (Maven)
+│   ├── pom.xml                       # Dependencies (Web, Data JPA, H2, MySQL)
+│   └── src/main/
+│       ├── java/com/cryptotracker/
+│       │   ├── CryptoTrackerApplication.java   # Main entry point
+│       │   ├── config/AppConfig.java           # RestTemplate, CORS & static frontend serving
+│       │   ├── controller/                     # REST endpoints (Crypto, Watchlist, Alert)
+│       │   ├── service/                        # Business logic & CoinGecko API + cache
+│       │   ├── repository/                     # Spring Data JPA repositories
+│       │   ├── model/                          # DTOs & JPA Entities
+│       │   └── exception/                      # Custom 404 exception + Global handler
+│       └── resources/
+│           ├── application.properties          # Zero-setup embedded H2 (DEFAULT)
+│           ├── application-h2.properties       # In-memory H2 profile (used on Render)
+│           └── application-mysql.properties    # Optional MySQL profile
+├── frontend/                         # Separate Pure HTML / CSS / JS Frontend
+│   ├── index.html
+│   ├── css/style.css
+│   └── js/ (api.js, ui.js, app.js)
+├── database/
+│   └── schema.sql                    # Optional MySQL schema script
+└── tests/                            # Separate Playwright Test Suite
+    ├── package.json
+    ├── playwright.config.js
+    └── crypto-tracker.spec.js
 ```
 
 ---
 
-## 6. REST API Reference
+## 5. Architecture Flow
+
+```mermaid
+flowchart LR
+    A["Frontend (HTML/CSS/JS)"] -->|"fetch() REST API"| B["Controller Layer"]
+    B --> C["Service Layer"]
+    C -->|"RestTemplate"| D["CoinGecko Public API"]
+    C --> E["Repository Layer (JPA)"]
+    E --> F["H2 (Default) / MySQL"]
+```
+
+Matches the college report flowchart:  
+**Start → Choose Cryptocurrency → Currency Exists?**
+- **Yes** → Returns Price, Market Cap, Volume, 24h High/Low, and 7-day trend chart.
+- **No** → Throws `CoinNotFoundException` (HTTP `404`) → Frontend shows **"Currency Not Present"**.
+
+---
+
+## 6. Deploy Online (Public Live URL)
+
+1. Push your repo to GitHub.
+2. Go to https://render.com → **New +** → **Blueprint** → select `Cryptocurrency_Tracker`.
+3. Render reads [`render.yaml`](./render.yaml) and builds [`Dockerfile`](./Dockerfile), giving you a live public HTTPS URL in ~2 minutes.
+
+To switch Render to a cloud MySQL database (Aiven / TiDB / Railway): change `SPRING_PROFILES_ACTIVE` to `mysql` and set `DB_URL`, `DB_USERNAME`, and `DB_PASSWORD`.
+
+---
+
+## 7. REST API Reference
 
 | Method | Endpoint | Description |
 | :--- | :--- | :--- |
@@ -165,33 +143,26 @@ If you host `frontend/` on a separate domain, add this line before `<script src=
 | `GET` | `/api/crypto/coins?currency=usd&limit=15` | Top coins (`usd` or `inr`) |
 | `GET` | `/api/crypto/coins/{coinId}?currency=usd` | Single coin details (`404` if not found) |
 | `GET` | `/api/crypto/search?query=btc&currency=usd` | Search by name, symbol, or ID |
-| `GET` | `/api/watchlist` | Read all saved watchlist coins (MySQL) |
-| `POST` | `/api/watchlist` | Add coin to watchlist (MySQL) |
-| `PUT` | `/api/watchlist/{coinId}` | Update note on watchlist coin (MySQL) |
-| `DELETE` | `/api/watchlist/{coinId}` | Remove coin from watchlist (MySQL) |
-| `GET` | `/api/alerts` | Read all saved price alerts (MySQL) |
-| `POST` | `/api/alerts` | Create a new price alert (MySQL) |
-| `PATCH` | `/api/alerts/{id}/toggle` | Pause or resume an alert (MySQL) |
-| `DELETE` | `/api/alerts/{id}` | Delete an alert (MySQL) |
+| `GET` | `/api/watchlist` | Read all saved watchlist coins |
+| `POST` | `/api/watchlist` | Add coin to watchlist |
+| `PUT` | `/api/watchlist/{coinId}` | Update note on watchlist coin |
+| `DELETE` | `/api/watchlist/{coinId}` | Remove coin from watchlist |
+| `GET` | `/api/alerts` | Read all saved price alerts |
+| `POST` | `/api/alerts` | Create a new price alert |
+| `PATCH` | `/api/alerts/{id}/toggle` | Pause or resume an alert |
+| `DELETE` | `/api/alerts/{id}` | Delete an alert |
 
 ---
 
-## 7. Quick Viva / Interview Q&A
+## 8. Quick Viva / Interview Q&A
 
 1. **Why did you separate `Controller`, `Service`, and `Repository`?**
-   - **Controller** handles HTTP requests/responses only.
-   - **Service** holds business logic (calling CoinGecko, caching, validation).
-   - **Repository** handles database queries via Spring Data JPA.
-   - This makes code easy to read, test, and maintain.
-
+   - **Controller** handles HTTP requests/responses only. **Service** holds business logic (CoinGecko API, caching, validation). **Repository** handles database CRUD via Spring Data JPA.
 2. **How do you fetch live cryptocurrency data in Java?**
-   - `CryptoService` uses Spring's `RestTemplate` to call CoinGecko's public JSON API. Jackson automatically parses JSON fields into `CryptoCoin` Java objects using `@JsonProperty`.
-
-3. **What happens if CoinGecko API is slow, down, or rate-limited?**
-   - `CryptoService` caches responses in a `ConcurrentHashMap` for 60 seconds. If the live API fails, it falls back to cached data or built-in sample data and marks `"source": "DEMO"` so the UI always stays usable.
-
+   - `CryptoService` uses Spring's `RestTemplate` to call CoinGecko's JSON API. Jackson maps JSON fields into `CryptoCoin` Java objects using `@JsonProperty`.
+3. **What happens if CoinGecko API is down or rate-limited?**
+   - `CryptoService` caches responses in a `ConcurrentHashMap` for 60 seconds and falls back to built-in demo data (`"source": "DEMO"`) so the app never crashes.
 4. **How do you handle an invalid cryptocurrency search?**
-   - `CryptoService` throws a custom `CoinNotFoundException`. `GlobalExceptionHandler` (`@RestControllerAdvice`) catches it and returns a clean HTTP `404` JSON response with `"error": "Currency Not Present"`.
-
-5. **Why is `@CrossOrigin` / CORS configured in `AppConfig`?**
-   - Because the frontend (`localhost:5500`) and backend (`localhost:8080`) run on different ports/origins, the browser requires CORS headers to allow JavaScript `fetch()` requests.
+   - `CryptoService` throws `CoinNotFoundException`, and `GlobalExceptionHandler` (`@RestControllerAdvice`) returns HTTP `404` with `"error": "Currency Not Present"`.
+5. **Why does the app work without manually installing MySQL?**
+   - By default it uses an embedded **H2 file database** via Spring Data JPA (zero setup, data persisted on disk), and seamlessly switches to **MySQL** with `--spring.profiles.active=mysql` without changing any Java code!
