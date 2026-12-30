@@ -127,7 +127,37 @@ npm test
 
 ---
 
-## 5. REST API Reference
+## 5. Deploy Online (Non-Local / Public Live URL)
+
+This project is ready to deploy online for **FREE** with a single live HTTPS link using the included [`Dockerfile`](./Dockerfile) and [`render.yaml`](./render.yaml) — while keeping `frontend/` and `backend/` completely separated in GitHub!
+
+### Deploy Full App on Render (Recommended — 2 Minutes)
+1. Go to https://render.com and sign in with **GitHub**.
+2. Click **New +** → **Blueprint**.
+3. Select your repository: `PandillaNaresh/Cryptocurrency_Tracker`.
+4. Render automatically reads `render.yaml`, builds the `Dockerfile` (bundling `frontend/` + `backend/`), and starts the app with the built-in H2 database.
+5. In ~2–3 minutes you get a public live URL like:
+   `https://cryptocurrency-tracker-xxxx.onrender.com`
+   *(You can share that exact link on your resume!)*
+
+### Optional: Connect a Cloud MySQL Database
+In your Render service → **Environment**:
+1. Create a free MySQL database on **Aiven**, **TiDB Cloud**, or **Railway**.
+2. Change `SPRING_PROFILES_ACTIVE` from `h2` to `default`.
+3. Add environment variables:
+   - `DB_URL` = `jdbc:mysql://<host>:<port>/<db>?useSSL=true&serverTimezone=UTC`
+   - `DB_USERNAME` = `<your-db-user>`
+   - `DB_PASSWORD` = `<your-db-password>`
+
+### Optional: Host Frontend Separately on GitHub Pages / Netlify
+If you host `frontend/` on a separate domain, add this line before `<script src="./js/api.js">` in `frontend/index.html`:
+```html
+<script>window.CRYPTO_API_URL = "https://your-render-app.onrender.com/api";</script>
+```
+
+---
+
+## 6. REST API Reference
 
 | Method | Endpoint | Description |
 | :--- | :--- | :--- |
@@ -146,7 +176,7 @@ npm test
 
 ---
 
-## 6. Quick Viva / Interview Q&A
+## 7. Quick Viva / Interview Q&A
 
 1. **Why did you separate `Controller`, `Service`, and `Repository`?**
    - **Controller** handles HTTP requests/responses only.

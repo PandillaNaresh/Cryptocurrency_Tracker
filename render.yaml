@@ -1,0 +1,24 @@
+# ============================================================
+# Render Blueprint — One-Click Free Cloud Deployment
+# 1. Push this repo to GitHub
+# 2. On https://render.com -> New -> Blueprint -> select repo
+# 3. Render builds Dockerfile and gives you a live HTTPS URL!
+# ============================================================
+
+services:
+  - type: web
+    name: cryptocurrency-tracker
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    healthCheckPath: /api/crypto/health
+    envVars:
+      # Uses built-in H2 database out of the box so deploy works immediately for FREE.
+      # To switch to a cloud MySQL database (e.g. Aiven / Railway / TiDB Cloud):
+      #   Change SPRING_PROFILES_ACTIVE to "default" and set DB_URL, DB_USERNAME, DB_PASSWORD.
+      - key: SPRING_PROFILES_ACTIVE
+        value: h2
+      - key: H2_CONSOLE_ENABLED
+        value: "false"
+      - key: PORT
+        value: "8080"

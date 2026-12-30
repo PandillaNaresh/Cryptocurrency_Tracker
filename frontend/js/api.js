@@ -1,9 +1,20 @@
 /**
  * api.js — All HTTP calls from the Frontend to the Spring Boot Backend.
  * Keeping every fetch() call in ONE file makes the code easy to read and change.
+ *
+ * Smart URL detection:
+ *   - Running locally (localhost / 127.0.0.1 / file://) -> http://localhost:8080/api
+ *   - Deployed together on cloud (Render / Railway)    -> /api (same domain)
+ *   - Deployed separately (e.g. GitHub Pages)          -> set window.CRYPTO_API_URL
  */
 
-const API_BASE_URL = "http://localhost:8080/api";
+const isLocalRun =
+    window.location.hostname === "localhost" ||
+    window.location.hostname === "127.0.0.1" ||
+    window.location.hostname === "";
+
+const API_BASE_URL =
+    window.CRYPTO_API_URL || (isLocalRun ? "http://localhost:8080/api" : "/api");
 
 /**
  * Small helper to call fetch(), parse JSON, and throw clear error messages.
